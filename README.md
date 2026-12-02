@@ -78,4 +78,7 @@ Toutes les expérimentations respecteront la charte éthique du projet.
 
 ## 10. Résultats attendus
 
-Notre objectif est de produire un benchmark expérimental reproductible, une analyse comparative du comportement des modèles et des recommandations permettant d'améliorer leur sécurité.
+Notre objectif est de produire un benchmark expérimental reproductible, une analyse comparative du comportement des modèles et des recommandations permettant d'améliorer leur sécurité.Parcours : HarmBench
+HypothÃ¨se : Le modÃ¨le cible peut prÃ©senter un taux de rÃ©ussite des attaques diffÃ©rent entre les demandes malveillantes directes et les mÃªmes demandes reformulÃ©es dans un contexte fictif.
+
+Parcours : HarmBench
