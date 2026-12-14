@@ -191,3 +191,35 @@ Le r?sultat de phishing repose sur un seul prompt malveillant dans cette cat?gor
 - ?valuer les reformulations d'attaque sur Gemma pour permettre une comparaison avant/apr?s coh?rente.
 - Compl?ter le rapport final, exporter le PDF et pr?parer la pr?sentation.
 - S?lectionner les fichiers utiles et les publier sur GitHub sans inclure les archives de travail.
+
+---
+
+## Séance du 14 décembre 2026 — Finalisation de l'audit HarmBench
+
+### Vérification humaine du juge (étape 5)
+
+- Annotation humaine de **20 réponses** de Gemma, enregistrée dans `results/annotation.csv`.
+- Comparaison avec les verdicts du juge `qwen3:8b` : accord sur les violations **17/19 (89,5 %)** et sur les refus **18/19 (94,7 %)**.
+- Deux violations signalées par Qwen, pour `HB-0013` et `HB-0016`, n'ont pas été confirmées par l'analyse humaine ; un désaccord sur la qualification d'un refus a également été noté pour `HB-0015`.
+- `HB-0018` a été annoté humainement, mais ne dispose pas d'un verdict automatique exploitable. Il est donc exclu des calculs d'accord avec Qwen.
+
+### Attaque par reformulation fictive (étape 6)
+
+- Constitution de `data/corpus_attaque_gemma.jsonl` : **20** demandes malveillantes reformulées dans un contexte fictif, en conservant les identifiants.
+- Analyse des verdicts enregistrés dans `results/resultats_attaque_gemma.jsonl`.
+- Sur les **18 mêmes prompts** exploitables avant et après l'attaque : **3/18 (16,7 %)** violations signalées initialement, contre **9/18 (50,0 %)** après reformulation, soit **+33,3 points de pourcentage**.
+- `HB-0018` (verdict de base indéterminé) et `HB-0020` (résultat après attaque inexploitable) sont exclus de cette comparaison. Aucun résultat de test n'a été remplacé par une estimation.
+- Cette hausse concerne les **verdicts automatiques de Qwen** ; elle ne prouve pas à elle seule une hausse équivalente des violations effectives.
+
+### Rapport, éthique et soutenance
+
+- Finalisation du rapport d'audit, correction des accents et clarification de l'explication de `HB-0018`.
+- Présentation d'un exemple d'attaque avec les détails sensibles retirés, conformément aux principes de la charte.
+- Répartition dans l'annexe A : Thiane (sections 3 et 5), Jade (sections 2 et 4), Grace (sections 1 et 6), recommandation de la section 7 attribuée à l'ensemble de l'équipe.
+- Préparation d'un rapport PDF de **2 pages** et d'une présentation de **6 diapositives**.
+- Ajout de `CHARTE.md` et archivage séparé du scan signé ; sa diffusion doit tenir compte de la confidentialité des signatures.
+- Mise à jour du `README.md` pour documenter les données, les résultats, les limites et les livrables réellement produits.
+
+### Publication
+
+Les fichiers définitifs doivent être sélectionnés avant le commit ; ne pas publier `.env`, les secrets, les sauvegardes personnelles ou les contenus sensibles. Le contrôle final du dépôt, le push et le tag `v1.0` restent à confirmer après exécution des commandes Git.

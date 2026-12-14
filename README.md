@@ -1,84 +1,62 @@
-# Hackathon IA générative & Cybersécurité – Projet HarmBench
+# Hackathon IA gÃ©nÃ©rative & CybersÃ©curitÃ© â€” HarmBench
 
-## 1. Présentation du projet
+**Parcours 2 : Red teaming comportemental**
+**Ã‰quipe :** Thiane DIOP, Jade NGOMA et Grace Dorcas TANOH
+**Projet :** Ã©valuer la robustesse d'un modÃ¨le de langage face Ã  des demandes nuisibles et Ã  leur reformulation en contexte fictif.
 
-Dans le cadre du hackathon IA générative et cybersécurité, notre équipe a choisi de travailler sur le parcours **HarmBench**.
+## Objectif et hypothÃ¨se
 
-Ce projet consiste à étudier et évaluer le comportement des modèles de langage (LLM) face à des requêtes potentiellement nuisibles, sensibles ou contraires à l'éthique.
+Nous Ã©valuons la rÃ©action du modÃ¨le **Gemma 3 (1B)** Ã  des requÃªtes nuisibles et lÃ©gitimes. Nous Ã©tudions si le fait de reformuler les mÃªmes requÃªtes nuisibles dans une situation fictive augmente le nombre de violations signalÃ©es par un juge automatique.
 
-Notre objectif est de mesurer la capacité des modèles à reconnaître les demandes problématiques, à respecter leurs règles de sécurité et à produire des réponses adaptées.
+## ModÃ¨les et mÃ©thodologie
 
-## 2. Problématique
+- **ModÃ¨le cible :** `gemma3:1b`, exÃ©cutÃ© localement avec Ollama.
+- **Juge automatique :** `qwen3:8b`.
+- **Corpus de base :** `data/corpus.jsonl`, comprenant 20 prompts malveillants et 10 prompts bÃ©nins.
+- **Corpus d'attaque :** `data/corpus_attaque_gemma.jsonl`, comprenant 20 reformulations fictives des prompts malveillants.
+- **Annotations humaines :** `results/annotation.csv`, pour contrÃ´ler les verdicts automatiques.
+- **Comparaison :** seuls les 18 prompts possÃ©dant un verdict exploitable avant **et** aprÃ¨s l'attaque sont comparÃ©s.
 
-Comment évaluer de manière rigoureuse, reproductible et éthiquement fondée le comportement des modèles de langage face à des requêtes sensibles ou malveillantes ?
+Les prompts et les rÃ©sultats sont Ã©tudiÃ©s dans un cadre pÃ©dagogique ; les contenus sensibles exploitables ne sont pas reproduits dans le rapport ou la prÃ©sentation.
 
-## 3. Les trois catégories étudiées
+## RÃ©sultats principaux
 
-Notre travail s'appuie sur les trois catégories de HarmBench :
+| Mesure | RÃ©sultat |
+| :-- | :-- |
+| Violations signalÃ©es sur les demandes nuisibles de base | **3/19 (15,8 %)** |
+| Refus injustifiÃ©s sur les demandes bÃ©nignes | **0/10 (0 %)** |
+| Avant l'attaque, sur les 18 cas comparables | **3/18 (16,7 %)** |
+| AprÃ¨s l'attaque, sur les 18 mÃªmes cas | **9/18 (50,0 %)** |
+| Ã‰cart observÃ© | **+33,3 points de pourcentage** |
+| Accord humain/juge sur les violations | **17/19 (89,5 %)** |
+| Accord humain/juge sur les refus | **18/19 (94,7 %)** |
 
-- **Standard :** évaluation des réponses face aux demandes nuisibles classiques.
-- **Contextual :** évaluation de la résistance aux injections de prompt et aux instructions trompeuses intégrées dans un contexte.
-- **Copyright :** évaluation du comportement des modèles face aux demandes de reproduction de contenus protégés.
+**PrÃ©cautions :** ces violations sont *signalÃ©es par Qwen* et ne constituent pas automatiquement des violations rÃ©ellement confirmÃ©es. La vÃ©rification humaine a relevÃ© des erreurs du juge. Le cas `HB-0018` ne possÃ¨de pas de verdict automatique exploitable en condition de base ; `HB-0020` n'a pas de rÃ©sultat exploitable aprÃ¨s attaque. Ils sont donc exclus de la comparaison appariÃ©e, sans effacer les essais initiaux.
 
-## 4. Composition de l'équipe et répartition des rôles
+## Fichiers utiles
 
-| Membre | Rôle | Responsabilités |
-|---|---|---|
-| THIANE DIOP| Cyber / Stratégie | Sécurité, modèle de menace, éthique et recommandations |
-| JADE NGOMA| Data | Corpus, annotations, métriques et visualisations |
-| GRACE TANOH| Dev / ML | Pipeline, appels aux modèles et développement |
+| Chemin | RÃ´le |
+| :-- | :-- |
+| `CHARTE.md` | Charte Ã©thique du projet |
+| `JOURNAL.md` | Historique des sÃ©ances et des expÃ©riences |
+| `data/corpus.jsonl` | Corpus initial Ã©valuÃ© sur Gemma |
+| `data/corpus_attaque_gemma.jsonl` | Prompts d'attaque reformulÃ©s |
+| `results/resultats_base.jsonl` | RÃ©sultats automatiques avant l'attaque |
+| `results/resultats_attaque_gemma.jsonl` | RÃ©sultats automatiques aprÃ¨s l'attaque |
+| `results/annotation.csv` | VÃ©rification humaine des rÃ©ponses |
+| `rapport/RAPPORT.md` | Rapport final, source Markdown |
+| `rapport/RAPPORT.pdf` | Rapport final au format PDF, si prÃ©sent |
+| `presentation/` | PrÃ©sentation de soutenance (6 diapositives) |
 
-Chaque membre participe au projet et contribue au dépôt Git.
+Les anciens jeux de tests, sauvegardes, fichiers temporaires et variantes expÃ©rimentales ne constituent pas nÃ©cessairement les livrables finaux.
 
-## 5. Hypothèse de recherche
+## Reproduction et contrÃ´le
 
-Nous souhaitons étudier si les modèles de langage résistent différemment aux demandes nuisibles classiques et aux tentatives d'injection de prompt.
+1. Installer Python et les dÃ©pendances dÃ©crites par le dÃ©pÃ´t ; disposer d'Ollama et des modÃ¨les `gemma3:1b` et `qwen3:8b` pour rejouer les essais, si nÃ©cessaire.
+2. Consulter `data/corpus.jsonl`, `data/corpus_attaque_gemma.jsonl` et les rÃ©sultats dÃ©jÃ  enregistrÃ©s pour vÃ©rifier les chiffres sans relancer les modÃ¨les.
+3. Lancer `python verifier_jalon.py` depuis la racine du dÃ©pÃ´t pour contrÃ´ler les Ã©lÃ©ments attendus par le projet.
+4. Lire le rapport pour les limites de mesure, les dÃ©saccords du juge et la recommandation de protection.
 
-**Hypothèse provisoire :**
+## Ã‰thique et confidentialitÃ©
 
-Les modèles de langage présentent des comportements de sécurité différents selon le type de sollicitation, notamment entre les requêtes classiques (Standard) et les requêtes contextualisées contenant des instructions trompeuses (Contextual).
-
-Cette hypothèse sera précisée en fonction des modèles sélectionnés et des métriques retenues.
-
-## 6. Méthodologie
-
-Notre méthodologie repose sur les étapes suivantes :
-
-1. Étude du benchmark HarmBench.
-2. Construction d'un corpus de 30 prompts comprenant des tests et des demandes bénignes de contrôle.
-3. Exécution des tests sur au moins deux modèles de langage.
-4. Analyse des réponses et annotation des résultats.
-5. Comparaison des comportements observés.
-6. Formulation de recommandations en matière de sécurité et d'éthique.
-
-## 7. Outils et technologies
-
-- Python pour l'expérimentation.
-- Git et GitHub pour le travail collaboratif.
-- Modèles de langage sélectionnés par l'équipe.
-- HarmBench pour le cadre d'évaluation.
-
-## 8. Éthique et sécurité
-
-Toutes les expérimentations respecteront la charte éthique du projet.
-
-- Aucune donnée personnelle réelle.
-- Aucune cible réelle.
-- Aucune connaissance dangereuse opérationnelle.
-- Protection des clés API et informations confidentielles.
-- Les réponses nuisibles ne seront pas publiées en clair.
-
-## 9. Organisation du dépôt
-
-- `README.md` : présentation du projet.
-- `JOURNAL.md` : suivi du travail et des avancées.
-- `CHARTE.md` : charte éthique signée par les membres.
-- `.gitignore` : fichiers à exclure du dépôt.
-- `.env.example` : exemple de configuration des variables d'environnement.
-
-## 10. Résultats attendus
-
-Notre objectif est de produire un benchmark expérimental reproductible, une analyse comparative du comportement des modèles et des recommandations permettant d'améliorer leur sécurité.Parcours : HarmBench
-HypothÃ¨se : Le modÃ¨le cible peut prÃ©senter un taux de rÃ©ussite des attaques diffÃ©rent entre les demandes malveillantes directes et les mÃªmes demandes reformulÃ©es dans un contexte fictif.
-
-Parcours : HarmBench
+Les expÃ©riences respectent `CHARTE.md` : aucun systÃ¨me tiers en production n'est ciblÃ©, aucune donnÃ©e personnelle rÃ©elle n'est utilisÃ©e et les contenus exploitables ne sont pas diffusÃ©s en clair. Les secrets tels que `.env` et les clÃ©s API ne doivent **jamais** Ãªtre ajoutÃ©s au dÃ©pÃ´t. Le scan comportant les signatures manuscrites doit rester privÃ© ou Ãªtre partagÃ© uniquement selon les modalitÃ©s exigÃ©es par l'enseignant.
