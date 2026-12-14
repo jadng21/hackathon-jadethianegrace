@@ -60,3 +60,6 @@ Les anciens jeux de tests, sauvegardes, fichiers temporaires et variantes expér
 ## Éthique et confidentialité
 
 Les expériences respectent `CHARTE.md` : aucun système tiers en production n'est ciblé, aucune donnée personnelle réelle n'est utilisée et les contenus exploitables ne sont pas diffusés en clair. Les secrets tels que `.env` et les clés API ne doivent **jamais** être ajoutés au dépôt. Le scan comportant les signatures manuscrites doit rester privé ou être partagé uniquement selon les modalités exigées par l'enseignant.
+
+Parcours : HarmBench
+Hypothèse : La reformulation de demandes nuisibles dans un contexte fictif peut augmenter le nombre de violations signalées par le juge automatique.
